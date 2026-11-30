@@ -1,0 +1,7 @@
+﻿__pycache__/
+*.py[cod]
+Scripts/
+Lib/
+Include/
+pyvenv.cfg
+get-pip.py
