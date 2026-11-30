@@ -93,28 +93,34 @@ def merge_sort(arr, key):
 
 
 def knapsack_dp(parcels, max_weight, max_volume):
-    n = len(parcels)
-    W = int(max_weight * 10)  # scale to integers (0.1 kg precision)
+    W = round(max_weight * 10)
     V = int(max_volume)
-    # dp[w][v] = max value_score with weight≤w and volume≤v
-    dp = [[0] * (V + 1) for _ in range(W + 1)]
+    layers = [[[0] * (V + 1) for _ in range(W + 1)]]
+
     for item in parcels:
-        wt = int(item["weight_kg"] * 10)
+        previous = layers[-1]
+        current = [row[:] for row in previous]
+        wt = round(item["weight_kg"] * 10)
         vol = int(item["volume_litre"])
         val = item["value_score"]
-        for w in range(W, wt - 1, -1):
-            for v in range(V, vol - 1, -1):
-                dp[w][v] = max(dp[w][v], dp[w - wt][v - vol] + val)
-    # Back-track
-    selected, w, v = [], W, V
-    for item in reversed(parcels):
-        wt  = int(item["weight_kg"] * 10)
-        vol = int(item["volume_litre"])
-        val = item["value_score"]
-        if w >= wt and v >= vol and dp[w][v] == dp[w - wt][v - vol] + val:
-            selected.append(item)
-            w -= wt; v -= vol
-    return selected, dp[W][V]
+        for weight in range(wt, W + 1):
+            for volume in range(vol, V + 1):
+                current[weight][volume] = max(
+                    current[weight][volume],
+                    previous[weight - wt][volume - vol] + val,
+                )
+        layers.append(current)
+
+    selected = []
+    weight, volume = W, V
+    for index in range(len(parcels) - 1, -1, -1):
+        if layers[index + 1][weight][volume] != layers[index][weight][volume]:
+            selected.append(parcels[index])
+            weight -= round(parcels[index]["weight_kg"] * 10)
+            volume -= int(parcels[index]["volume_litre"])
+
+    selected.reverse()
+    return selected, layers[-1][W][V]
 
 
 def dijkstra(graph_data, source):

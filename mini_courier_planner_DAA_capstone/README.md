@@ -4,7 +4,7 @@ Capstone project for Design and Analysis of Algorithms.
 
 ## Setup
 
-Python 3.8 or newer is required. Install the visualization dependencies:
+Python 3.10 or newer is required. Install the visualization dependencies:
 
 ```powershell
 py -m pip install -r requirements.txt

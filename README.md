@@ -6,17 +6,22 @@ This repository contains the Mini-Courier Planner capstone project.
 
 The implementation is in [mini_courier_planner_DAA_capstone](mini_courier_planner_DAA_capstone).
 
-## Run
+## Setup and Run
 
 ```powershell
 cd mini_courier_planner_DAA_capstone
+py -m pip install -r requirements.txt
 py main.py
 ```
 
-Run one phase with:
+Run a single phase, using a number from 1 through 5:
 
 ```powershell
-py main.py --phase 1
+py main.py --phase 5
 ```
 
-Valid phase numbers are 1 through 5.
+Regenerate the reports and charts:
+
+```powershell
+py generate_visualizations.py
+```
