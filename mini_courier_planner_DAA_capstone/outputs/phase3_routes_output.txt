@@ -2,7 +2,7 @@
 ############################################################
   MINI-COURIER PLANNER — PHASE 3: GRAPH ROUTING
 ############################################################
-[INFO] Loaded graph from C:\Users\acer\.copilot\session-state\20e55394-1981-44e1-9ab5-b5f8066824ed\files\capstone-project-daa-work\mini_courier_planner_DAA_capstone\data\delivery_graph.json  (16 edges)
+[INFO] Loaded graph from C:\Users\acer\OneDrive\Documents\DAA-CAPSTONE-SEM3\mini_courier_planner_DAA_capstone\data\delivery_graph.json  (16 edges)
 
 ============================================================
   ADJACENCY LIST REPRESENTATION
