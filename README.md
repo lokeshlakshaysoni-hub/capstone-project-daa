@@ -7,7 +7,7 @@ Capstone project for Design and Analysis of Algorithms.
 Python 3.10 or newer is required. Install the visualization dependencies:
 
 ```powershell
-py -m pip install -r requirements.txt
+py -m pip install -r .\mini_courier_planner_DAA_capstone\requirements.txt
 ```
 
 ## Run
@@ -15,13 +15,13 @@ py -m pip install -r requirements.txt
 Run the complete pipeline:
 
 ```powershell
-py main.py
+py .\mini_courier_planner_DAA_capstone\main.py
 ```
 
 Run one phase:
 
 ```powershell
-py main.py --phase 1
+py .\mini_courier_planner_DAA_capstone\main.py --phase 1
 ```
 
 Phase numbers are 1 through 5. Use `--phase all` to run the complete pipeline.
@@ -29,12 +29,14 @@ Phase numbers are 1 through 5. Use `--phase all` to run the complete pipeline.
 Generate the saved reports and charts, including the Phase 5 final report:
 
 ```powershell
-py generate_visualizations.py
+py .\mini_courier_planner_DAA_capstone\generate_visualizations.py
 ```
 
-The final report is saved as `outputs/phase5_final_report.txt`.
+The final report is saved as `mini_courier_planner_DAA_capstone\outputs\phase5_final_report.txt`.
 
 ## Project Files
+
+The files are in `mini_courier_planner_DAA_capstone/`:
 
 - `main.py` - Runs selected phases
 - `phase1_design.py` - Problem design
